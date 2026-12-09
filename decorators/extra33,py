@@ -1,0 +1,7 @@
+numbers =[1,2,3,4,5,69]
+result=[]
+for n in numbers:
+    result.append(n**2)# results = [ n**2 for n in numbers ] alternative without 
+    # map function 
+  
+print(result)  # if we dont create list before we can create it like print(list(result))

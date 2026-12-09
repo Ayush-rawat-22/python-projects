@@ -1,0 +1,31 @@
+from abc import ABC, abstractmethod
+class notification(ABC):
+    @abstractmethod
+    def send(self,message):
+        pass
+class sms(notification):
+    def __init__(self,number):
+        self.number=number
+        super().__init__()
+    def send(self,message):
+        return f"send message to {self.number} message {message}"
+class email(notification):
+    def __init__(self,address):
+        self.address=address
+    def send(self,message):
+        return f"sending message to {self.address} message- {message}"
+def safe_sending(notification_object, message):
+
+    try:
+        return notification_object.send(message)
+
+    except Exception as e:
+        return f"Sending failed: {e}"
+s1=sms(9930039) 
+s2=sms(84834090)
+print(s1.send(" alcamist is thief  "))
+print(s2.send("hello to safar"))  
+e1=email("aien@g")
+e2=email("tanish@bihari")
+print(e1.send("hello business meet is about to start"))
+print(e2.send("bihar means corruption"))
